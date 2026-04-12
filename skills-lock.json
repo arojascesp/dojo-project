@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "mantine-react-component-dev": {
+      "source": "gfazioli/mantine-select-stepper",
+      "sourceType": "github",
+      "computedHash": "bb492b6bcba8bc5d4036bee287371e38abfe4bdba7886d23b913e7e750c4df29"
+    }
+  }
+}
