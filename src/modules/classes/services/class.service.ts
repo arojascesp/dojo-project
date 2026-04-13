@@ -5,8 +5,6 @@ export type ClassType = 'GROUP' | 'PRIVATE' | 'SEMINAR';
 export interface RecurrenceRuleDto {
   frequency: string;
   daysOfWeek: string[];
-  startTime: string;
-  durationMinutes: number;
   startDate: string;
   endDate?: string;
 }
