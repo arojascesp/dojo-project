@@ -9,6 +9,7 @@ import { Edit, Trash2, Plus, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Combobox, useCombobox, InputBase, Modal } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { ClassDetailModal } from './ClassDetailModal';
 
 export const ClassManager = () => {
   const { t } = useTranslation();
@@ -20,10 +21,12 @@ export const ClassManager = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [viewingClass, setViewingClass] = useState<ClassBlueprint | null>(null);
   const [disciplineSearch, setDisciplineSearch] = useState('');
   const [instructorSearch, setInstructorSearch] = useState('');
   const [tierSearch, setTierSearch] = useState('');
   const [opened, { open, close }] = useDisclosure(false);
+  const [detailOpened, { open: openDetail, close: closeDetail }] = useDisclosure(false);
 
   // Combobox stores
   const disciplineCombobox = useCombobox({
@@ -284,7 +287,11 @@ export const ClassManager = () => {
                 </button>
 
                 {classes.map(c => (
-                  <div key={c.id} className="bg-black/40 p-6 rounded-2xl flex flex-col justify-between gap-4 border border-white/[0.05] hover:border-blue-500/30 transition-all hover:bg-blue-500/[0.03] hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] group">
+                  <div
+                    key={c.id}
+                    onClick={() => { setViewingClass(c); openDetail(); }}
+                    className="bg-black/40 p-6 rounded-2xl flex flex-col justify-between gap-4 border border-white/[0.05] hover:border-blue-500/30 transition-all hover:bg-blue-500/[0.03] hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] group cursor-pointer"
+                  >
                     <div>
                       <div className="flex justify-between items-start mb-1">
                         <h3 className="text-white text-lg m-0 flex items-center gap-2 font-semibold line-clamp-1">
@@ -325,10 +332,16 @@ export const ClassManager = () => {
                     </div>
 
                     <div className="flex items-center justify-end gap-2 pt-4 border-t border-white/[0.03]">
-                      <button onClick={() => handleEdit(c)} className="p-2.5 text-blue-400 hover:bg-blue-400/15 rounded-xl transition-all hover:scale-110">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleEdit(c); }}
+                        className="p-2.5 text-blue-400 hover:bg-blue-400/15 rounded-xl transition-all hover:scale-110"
+                      >
                         <Edit size={18} />
                       </button>
-                      <button onClick={() => handleDelete(c.id)} className="p-2.5 text-red-400 hover:bg-red-400/15 rounded-xl transition-all hover:scale-110">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleDelete(c.id); }}
+                        className="p-2.5 text-red-400 hover:bg-red-400/15 rounded-xl transition-all hover:scale-110"
+                      >
                         <Trash2 size={18} />
                       </button>
                     </div>
@@ -653,6 +666,16 @@ export const ClassManager = () => {
           </div>
         </div>
       </Modal>
+
+      <ClassDetailModal
+        classBlueprint={viewingClass}
+        opened={detailOpened}
+        onClose={() => { closeDetail(); setViewingClass(null); }}
+        tiers={tiers}
+        disciplines={disciplines}
+        instructors={instructors}
+        onEdit={(c) => handleEdit(c)}
+      />
     </>
   );
 };
