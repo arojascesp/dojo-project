@@ -1,4 +1,6 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from './modules/auth/application/AuthContext';
 import { AuthLayout } from './modules/auth/ui/AuthLayout';
 import { LoginView } from './modules/auth/ui/LoginView';
@@ -19,6 +21,29 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 function App() {
+  const { i18n, t } = useTranslation();
+  const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.lang = i18n.language || 'en';
+  }, [i18n.language]);
+
+  useEffect(() => {
+    const routeTitles: Record<string, string> = {
+      '/login': 'Login | BG Dojo',
+      '/dashboard': 'Dashboard | BG Dojo',
+      '/sessions': 'Calendar | BG Dojo',
+      '/admin': 'Admin | BG Dojo',
+      '/admin/disciplines': 'Disciplines | BG Dojo',
+      '/admin/classes': 'Classes | BG Dojo',
+      '/admin/tiers': 'Tiers | BG Dojo',
+    };
+    
+    // Find the closest match or default
+    const title = Object.entries(routeTitles).find(([path]) => location.pathname.startsWith(path))?.[1] || 'BG Dojo';
+    document.title = title;
+  }, [location.pathname]);
+
   return (
     <>
       <Navbar />

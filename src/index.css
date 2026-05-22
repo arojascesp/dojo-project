@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0B0F19;
-  --color-surface: rgba(255, 255, 255, 0.05);
-  --color-accent: #3B82F6;
-  --color-text-main: #9CA3AF;
-  --color-textH: #F3F4F6;
+  --color-background: #F3F4F6;
+  --color-surface: rgba(0, 0, 0, 0.05);
+  --color-accent: #d21919;
+  --color-text-main: #111827;
+  --color-textH: #000000;
 }
 
 @layer base {
@@ -19,30 +19,38 @@
 
 @layer components {
   .glass-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl transition-all duration-300;
+    @apply bg-[#121212] border border-[#3f1010] rounded-sm shadow-xl transition-all duration-300;
   }
   
   .glass-card:hover {
-    @apply bg-white/10 border-white/20 -translate-y-1 transform;
+    @apply bg-[#1a1a1a] border-[#d21919] -translate-y-1 transform;
   }
 
   .btn-premium {
-    @apply bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-3 px-6 rounded-xl border-0 cursor-pointer transition-all duration-300 shadow-[0_10px_15px_-3px_rgba(59,130,246,0.25)];
+    @apply bg-[#d21919] hover:bg-[#a41a1a] text-white font-black uppercase tracking-wider py-3 px-6 rounded-sm border-0 cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#d21919] focus-visible:ring-offset-[#121212];
   }
 
   .btn-premium:hover:not(:disabled) {
-    @apply shadow-[0_10px_15px_-3px_rgba(59,130,246,0.5)] -translate-y-0.5 transform opacity-90;
+    @apply -translate-y-0.5 transform opacity-90;
   }
 
   .btn-premium:disabled {
-    @apply opacity-50 cursor-not-allowed transform-none shadow-none;
+    @apply opacity-50 cursor-not-allowed transform-none shadow-none bg-gray-700;
   }
 
   .input-premium {
-    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-gray-100 transition-all duration-300 focus:outline-none focus:border-blue-500 focus:bg-white/10;
+    @apply w-full bg-[#121212] border border-white/10 rounded-sm px-4 py-3 text-gray-100 transition-all duration-300 focus:outline-none focus:border-[#d21919] focus:bg-[#1a1a1a];
   }
 
   .tag-badge {
-    @apply inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-gray-200;
+    @apply inline-flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-sm bg-white/10 text-gray-200;
+  }
+
+  .filter-select {
+    @apply bg-[#121212] border border-white/10 rounded-sm px-3 py-2 text-sm text-gray-300 transition-all duration-200 focus:outline-none focus:border-[#d21919] focus:bg-[#1a1a1a] cursor-pointer appearance-none;
+  }
+
+  .filter-select option {
+    @apply bg-[#121212] text-gray-200;
   }
 }

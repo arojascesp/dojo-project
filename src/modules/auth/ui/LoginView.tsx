@@ -49,16 +49,17 @@ export const LoginView = () => {
     <div className="glass-card p-6 md:p-10 relative">
       <button 
         onClick={() => i18n.changeLanguage(i18n.language.startsWith('en') ? 'es' : 'en')}
-        className="absolute top-4 right-4 text-xs bg-white/10 hover:bg-white/20 transition-colors border-none text-gray-300 px-2 py-1 rounded cursor-pointer"
+        className="absolute top-4 right-4 text-xs bg-white/10 hover:bg-white/20 transition-colors border-none text-gray-300 px-2 py-1 rounded cursor-pointer focus:outline-none focus-visible:ring focus-visible:ring-gray-300"
         type="button"
+        aria-label={t('nav.changeLanguage', 'Cambiar idioma')}
       >
         {i18n.language.startsWith('en') ? 'ES' : 'EN'}
       </button>
 
       <div className="text-center mb-8">
-        <Shield size={48} className="mx-auto mb-4 text-blue-500" />
-        <h1 className="text-3xl font-medium text-white mb-2">{t('auth.title')}</h1>
-        <p className="text-gray-400 text-sm">
+        <Shield size={48} className="mx-auto mb-4 text-[#d21919]" aria-hidden="true" />
+        <h1 className="text-3xl font-black text-white mb-2 uppercase tracking-tight">{t('auth.title')}</h1>
+        <p className="text-gray-400 text-xs font-bold tracking-widest uppercase">
           {isLoginFlow ? t('auth.subtitleLogin') : t('auth.subtitleRegister')}
         </p>
       </div>
@@ -140,7 +141,7 @@ export const LoginView = () => {
           <button 
             type="button" 
             onClick={toggleFlow}
-            className="bg-transparent border-none text-blue-400 hover:text-blue-300 text-sm cursor-pointer font-medium focus:outline-none"
+            className="bg-transparent border-none text-red-500 hover:text-red-400 text-xs font-bold uppercase tracking-widest cursor-pointer focus:outline-none focus-visible:ring focus-visible:ring-red-500 rounded-sm"
             disabled={isLoading}
           >
             {isLoginFlow ? t('auth.toggleToRegister') : t('auth.toggleToLogin')}

@@ -45,17 +45,17 @@ export const TiersList = () => {
         ];
 
         return (
-          <div key={tData.id} className={`glass-card p-6 md:p-8 flex flex-col items-center flex-1 min-w-[280px] text-center border-t-4 border-t-blue-500 relative ${isCurrentTier ? 'border-2 border-blue-500 shadow-blue-500/20' : ''}`}>
+          <div key={tData.id} className={`glass-card p-6 md:p-8 flex flex-col items-center flex-1 min-w-[280px] text-center border-t-4 border-t-[#d21919] relative ${isCurrentTier ? 'border-2 border-[#d21919] shadow-[#d21919]/20' : ''}`}>
             {isCurrentTier && (
-              <div className="absolute -top-3.5 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+              <div className="absolute -top-3.5 bg-[#d21919] text-white px-3 py-1 rounded-sm text-xs font-bold shadow-lg uppercase tracking-widest">
                 {t('tiers.current')}
               </div>
             )}
             
-            <div className="text-xs uppercase tracking-widest text-blue-500 font-bold mb-2">Level {tData.level}</div>
-            {tData.level === 3 ? <Crown className="text-blue-500 mb-4" size={48} /> : null}
-            <h2 className="text-2xl font-medium text-white mb-2">{tData.name}</h2>
-            <p className="text-gray-400 text-sm mb-6 flex-1">{tData.description}</p>
+            <div className="text-xs uppercase tracking-widest text-[#d21919] font-bold mb-2">Level {tData.level}</div>
+            {tData.level === 3 ? <Crown className="text-[#d21919] mb-4" size={48} /> : null}
+            <h2 className="text-2xl font-black text-white mb-2 uppercase tracking-tight">{tData.name}</h2>
+            <p className="text-gray-400 text-sm font-bold uppercase tracking-widest mb-6 flex-1">{tData.description}</p>
             
             <ul className="list-none p-0 w-full border-t border-white/10 pt-6 mb-6 text-left">
               {features.map((f, i) => (

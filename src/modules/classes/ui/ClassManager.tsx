@@ -25,6 +25,7 @@ export const ClassManager = () => {
   const [disciplineSearch, setDisciplineSearch] = useState('');
   const [instructorSearch, setInstructorSearch] = useState('');
   const [tierSearch, setTierSearch] = useState('');
+  const [isWeekly, setIsWeekly] = useState(true);
   const [opened, { open, close }] = useDisclosure(false);
   const [detailOpened, { open: openDetail, close: closeDetail }] = useDisclosure(false);
 
@@ -65,7 +66,7 @@ export const ClassManager = () => {
       frequency: 'WEEKLY',
       daysOfWeek: ['MON', 'WED'],
       startTime: '18:00',
-      durationMinutes: 60,
+      duration: '60',
       startDate: new Date().toISOString().split('T')[0]
     }
   });
@@ -85,6 +86,7 @@ export const ClassManager = () => {
         frequency: 'WEEKLY',
         startTime: '18:00',
         durationMinutes: 60,
+        duration: '60',
         startDate: new Date().toISOString().split('T')[0],
         daysOfWeek: []
       };
@@ -107,6 +109,7 @@ export const ClassManager = () => {
         frequency: 'WEEKLY',
         startTime: '18:00',
         durationMinutes: 60,
+        duration: '60',
         startDate: new Date().toISOString().split('T')[0],
         daysOfWeek: []
       };
@@ -121,12 +124,12 @@ export const ClassManager = () => {
     });
   };
 
-  const updateDuration = (val: number) => {
+  const updateDuration = (val: string) => {
     setFormData(prev => {
       const currentRecurrence = prev.recurrence || {
         frequency: 'WEEKLY',
         startTime: '18:00',
-        durationMinutes: 60,
+        duration: '60',
         startDate: new Date().toISOString().split('T')[0],
         daysOfWeek: []
       };
@@ -135,7 +138,7 @@ export const ClassManager = () => {
         ...prev,
         recurrence: {
           ...currentRecurrence,
-          durationMinutes: val
+          duration: val,
         }
       };
     });
@@ -150,7 +153,6 @@ export const ClassManager = () => {
 				DisciplineService.getAll(),
 				UserService.getInstructors()
 			]);
-			console.log({ classesData, tiersData, disciplinesData, instructorsData });
 			setClasses(classesData);
 			setTiers(tiersData);
 			setDisciplines(disciplinesData);
@@ -168,6 +170,8 @@ export const ClassManager = () => {
 
   const handleEdit = (c: ClassBlueprint) => {
     setEditingId(c.id);
+    const weekly = !c.recurrence || c.recurrence.frequency !== 'ONCE';
+    setIsWeekly(weekly);
     setFormData({
       title: c.title,
       notes: c.notes,
@@ -189,6 +193,7 @@ export const ClassManager = () => {
 
   const handleCreateNew = () => {
     setEditingId('new');
+    setIsWeekly(true);
     setFormData({
       title: '',
       notes: '',
@@ -202,7 +207,7 @@ export const ClassManager = () => {
         frequency: 'WEEKLY',
         daysOfWeek: [],
         startTime: '18:00',
-        durationMinutes: 60,
+        duration: '60',
         startDate: new Date().toISOString().split('T')[0]
       }
     });
@@ -278,69 +283,69 @@ export const ClassManager = () => {
               <>
                 <button
                   onClick={handleCreateNew}
-                  className="bg-blue-500/5 hover:bg-blue-500/10 border border-dashed border-blue-500/30 p-8 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all group min-h-[220px]"
+                  className="bg-[#d21919]/5 hover:bg-[#d21919]/10 border border-dashed border-[#d21919]/30 p-8 rounded-sm flex flex-col items-center justify-center gap-4 transition-all group min-h-[220px]"
                 >
-                  <div className="w-14 h-14 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all shadow-[0_0_20px_rgba(59,130,246,0.1)]">
+                  <div className="w-14 h-14 rounded-sm bg-[#d21919]/10 flex items-center justify-center text-[#d21919] group-hover:scale-110 group-hover:bg-[#d21919]/20 transition-all shadow-[0_0_20px_rgba(210,25,25,0.1)]">
                     <Plus size={28} />
                   </div>
-                  <span className="text-blue-400 font-medium">{t('admin.add') || 'Agregar Nueva Clase'}</span>
+                  <span className="text-[#d21919] font-black uppercase tracking-widest text-sm">{t('admin.add') || 'Agregar Nueva Clase'}</span>
                 </button>
 
                 {classes.map(c => (
                   <div
                     key={c.id}
                     onClick={() => { setViewingClass(c); openDetail(); }}
-                    className="bg-black/40 p-6 rounded-2xl flex flex-col justify-between gap-4 border border-white/[0.05] hover:border-blue-500/30 transition-all hover:bg-blue-500/[0.03] hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] group cursor-pointer"
+                    className="glass-card p-6 flex flex-col justify-between gap-4 hover:shadow-[0_0_30px_rgba(210,25,25,0.1)] group cursor-pointer relative overflow-hidden"
                   >
                     <div>
                       <div className="flex justify-between items-start mb-1">
-                        <h3 className="text-white text-lg m-0 flex items-center gap-2 font-semibold line-clamp-1">
+                        <h3 className="text-white text-xl m-0 flex items-center gap-2 font-black uppercase tracking-tight line-clamp-1">
                           {c.title}
                         </h3>
-                        {!c.isActive && <span className="text-[9px] uppercase font-bold tracking-wider bg-red-500/20 text-red-500 px-2 py-0.5 rounded-full border border-red-500/20 shrink-0">Off</span>}
+                        {!c.isActive && <span className="text-[9px] uppercase font-bold tracking-wider bg-[#d21919]/20 text-[#d21919] px-2 py-0.5 rounded-sm border border-[#d21919]/20 shrink-0">Off</span>}
                       </div>
                       <p className="text-gray-500 text-xs m-0 line-clamp-1 mb-3">{c.notes || 'Sin notas'}</p>
                       
-                      <div className="flex flex-col gap-2 pt-3 border-t border-white/[0.03]">
+                      <div className="flex flex-col gap-2 pt-3 border-t border-[#3f1010]">
                         <div className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 shadow-[0_0_5px_rgba(16,185,129,0.5)]"></div>
-                          <span className="text-gray-400 text-[11px]">Instructor:</span>
-                          <span className="text-white text-[11px] font-medium">{instructors.find(i => i.id === c.instructorId)?.name || 'Sin asignar'}</span>
+                          <div className="w-1.5 h-1.5 rounded-sm bg-[#d21919]/50 shadow-[0_0_5px_rgba(210,25,25,0.5)]"></div>
+                          <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Instructor:</span>
+                          <span className="text-white text-[10px] font-bold uppercase tracking-widest">{instructors.find(i => i.id === c.instructorId)?.name || 'Sin asignar'}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-blue-500/50 shadow-[0_0_5px_rgba(59,130,246,0.5)]"></div>
-                          <span className="text-gray-400 text-[11px]">Disciplina:</span>
-                          <span className="text-white text-[11px] font-medium">{disciplines.find(d => d.id === c.disciplineId)?.name || 'Sin asignar'}</span>
+                          <div className="w-1.5 h-1.5 rounded-sm bg-[#d21919]/50 shadow-[0_0_5px_rgba(210,25,25,0.5)]"></div>
+                          <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Disciplina:</span>
+                          <span className="text-white text-[10px] font-bold uppercase tracking-widest">{disciplines.find(d => d.id === c.disciplineId)?.name || 'Sin asignar'}</span>
                         </div>
                         
                         {c.recurrence && (
-                          <div className="flex flex-col gap-1.5 mt-1 bg-white/[0.02] p-2 rounded-lg border border-white/[0.03]">
+                          <div className="flex flex-col gap-1.5 mt-1 bg-[#121212] p-2 rounded-sm border border-[#3f1010]">
                             <div className="flex flex-wrap gap-1">
                               {c.recurrence.daysOfWeek.map(d => (
-                                <span key={d} className="text-[9px] font-bold bg-blue-500/15 text-blue-400 px-1.5 py-0.5 rounded border border-blue-500/20">{d}</span>
+                                <span key={d} className="text-[9px] font-bold uppercase tracking-widest bg-[#d21919]/15 text-[#d21919] px-1.5 py-0.5 rounded-sm border border-[#d21919]/20">{d}</span>
                               ))}
                             </div>
-                            <div className="flex items-center gap-2 text-[10px]">
+                            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
                               <span className="text-gray-500">Horario:</span>
-                              <span className="text-blue-300 font-mono">{c.recurrence.startTime}</span>
-                              <span className="text-gray-600">|</span>
-                              <span className="text-gray-500">{c.recurrence.durationMinutes} min</span>
+                              <span className="text-[#d21919]">{c.recurrence.startTime}</span>
+                              <span className="text-[#3f1010]">|</span>
+                              <span className="text-gray-500">{c.recurrence.duration} min</span>
                             </div>
                           </div>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-end gap-2 pt-4 border-t border-white/[0.03]">
+                    <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#3f1010]">
                       <button
                         onClick={(e) => { e.stopPropagation(); handleEdit(c); }}
-                        className="p-2.5 text-blue-400 hover:bg-blue-400/15 rounded-xl transition-all hover:scale-110"
+                        className="p-2.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-sm transition-all hover:scale-110"
                       >
                         <Edit size={18} />
                       </button>
                       <button
                         onClick={(e) => { e.stopPropagation(); handleDelete(c.id); }}
-                        className="p-2.5 text-red-400 hover:bg-red-400/15 rounded-xl transition-all hover:scale-110"
+                        className="p-2.5 text-gray-400 hover:text-[#d21919] hover:bg-[#d21919]/10 rounded-sm transition-all hover:scale-110"
                       >
                         <Trash2 size={18} />
                       </button>
@@ -356,7 +361,7 @@ export const ClassManager = () => {
       <Modal
         opened={opened}
         onClose={close}
-        title={<span className="text-white font-medium text-lg">{editingId === 'new' ? t('admin.newClassTitle') : t('admin.editClassTitle')}</span>}
+        title={<span className="text-white font-black uppercase tracking-tight text-lg">{editingId === 'new' ? t('admin.newClassTitle') : t('admin.editClassTitle')}</span>}
         size="lg"
         centered
         overlayProps={{
@@ -365,7 +370,7 @@ export const ClassManager = () => {
           color: '#000'
         }}
         styles={{
-          content: { backgroundColor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '24px' },
+          content: { backgroundColor: '#0a0a0a', border: '1px solid #3f1010', borderRadius: '2px' },
           header: { backgroundColor: 'transparent' }
         }}
       >
@@ -373,14 +378,14 @@ export const ClassManager = () => {
           <div className="grid grid-cols-2 gap-3">
             <input
               type="text"
-              className="input-premium py-2 px-3 text-sm col-span-2"
+              className="input-premium py-2 px-3 text-sm col-span-2 rounded-sm"
               value={formData.title || ''}
               onChange={e => setFormData({ ...formData, title: e.target.value })}
               placeholder={t('admin.namePlaceholder')}
               autoFocus
             />
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">{t('admin.disciplineLabel')}</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">{t('admin.disciplineLabel')}</label>
               <Combobox
                 store={disciplineCombobox}
                 onOptionSubmit={(val) => {
@@ -396,36 +401,36 @@ export const ClassManager = () => {
                     rightSection={<Combobox.Chevron />}
                     onClick={() => disciplineCombobox.toggleDropdown()}
                     className="w-full"
-                    styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(59,130,246,0.3)', color: 'white' } }}
+                    styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', borderRadius: '2px' } }}
                   >
-                    {disciplines.find(d => d.id === formData.disciplineId)?.name || <span className="text-gray-400">{t('admin.selectDiscipline')}</span>}
+                    {disciplines.find(d => d.id === formData.disciplineId)?.name || <span className="text-gray-400 font-bold uppercase tracking-widest text-[10px]">{t('admin.selectDiscipline')}</span>}
                   </InputBase>
                 </Combobox.Target>
-                <Combobox.Dropdown className="bg-slate-800 border-blue-500/30 shadow-xl">
+                <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] shadow-xl rounded-sm">
                   <Combobox.Search
                     value={disciplineSearch}
                     onChange={(event) => setDisciplineSearch(event.currentTarget.value)}
                     placeholder={t('admin.searchDiscipline')}
-                    className="bg-transparent border-b border-blue-500/20 text-white p-2"
+                    className="bg-transparent border-b border-[#3f1010] text-white p-2 font-bold uppercase tracking-widest text-[10px]"
                   />
                   <Combobox.Options className="max-h-60 overflow-y-auto">
                     {disciplines.filter(d => d.name.toLowerCase().includes(disciplineSearch.toLowerCase())).length > 0 ? (
                       disciplines
                         .filter(d => d.name.toLowerCase().includes(disciplineSearch.toLowerCase()))
                         .map(d => (
-                          <Combobox.Option key={d.id} value={d.id} className="hover:bg-slate-700 text-white">
+                          <Combobox.Option key={d.id} value={d.id} className="hover:bg-white/5 data-[selected]:bg-[#d21919] text-white font-bold uppercase tracking-widest text-[10px]">
                             {d.name}
                           </Combobox.Option>
                         ))
                     ) : (
-                      <Combobox.Empty className="p-2 text-gray-500 text-xs italic">{t('admin.noDisciplinesFound')}</Combobox.Empty>
+                      <Combobox.Empty className="p-2 text-gray-500 text-[10px] font-bold uppercase tracking-widest">{t('admin.noDisciplinesFound')}</Combobox.Empty>
                     )}
                   </Combobox.Options>
                 </Combobox.Dropdown>
               </Combobox>
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">{t('admin.instructorLabel')}</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">{t('admin.instructorLabel')}</label>
               <Combobox
                 store={instructorCombobox}
                 onOptionSubmit={(val) => {
@@ -441,29 +446,29 @@ export const ClassManager = () => {
                     rightSection={<Combobox.Chevron />}
                     onClick={() => instructorCombobox.toggleDropdown()}
                     className="w-full"
-                    styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(59,130,246,0.3)', color: 'white' } }}
+                    styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', borderRadius: '2px' } }}
                   >
-                    {instructors.find(u => u.id === formData.instructorId)?.name || <span className="text-gray-400">{t('admin.selectInstructor')}</span>}
+                    {instructors.find(u => u.id === formData.instructorId)?.name || <span className="text-gray-400 font-bold uppercase tracking-widest text-[10px]">{t('admin.selectInstructor')}</span>}
                   </InputBase>
                 </Combobox.Target>
-                <Combobox.Dropdown className="bg-slate-800 border-blue-500/30 shadow-xl">
+                <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] shadow-xl rounded-sm">
                   <Combobox.Search
                     value={instructorSearch}
                     onChange={(event) => setInstructorSearch(event.currentTarget.value)}
                     placeholder={t('admin.searchInstructor')}
-                    className="bg-transparent border-b border-blue-500/20 text-white p-2"
+                    className="bg-transparent border-b border-[#3f1010] text-white p-2 font-bold uppercase tracking-widest text-[10px]"
                   />
                   <Combobox.Options className="max-h-60 overflow-y-auto">
                     {instructors.filter(u => u.name.toLowerCase().includes(instructorSearch.toLowerCase())).length > 0 ? (
                       instructors
                         .filter(u => u.name.toLowerCase().includes(instructorSearch.toLowerCase()))
                         .map(u => (
-                          <Combobox.Option key={u.id} value={u.id} className="hover:bg-slate-700 text-white">
+                          <Combobox.Option key={u.id} value={u.id} className="hover:bg-white/5 data-[selected]:bg-[#d21919] text-white font-bold uppercase tracking-widest text-[10px]">
                             {u.name}
                           </Combobox.Option>
                         ))
                     ) : (
-                      <Combobox.Empty className="p-2 text-gray-500 text-xs italic">{t('admin.noInstructorsFound')}</Combobox.Empty>
+                      <Combobox.Empty className="p-2 text-gray-500 text-[10px] font-bold uppercase tracking-widest">{t('admin.noInstructorsFound')}</Combobox.Empty>
                     )}
                   </Combobox.Options>
                 </Combobox.Dropdown>
@@ -471,23 +476,23 @@ export const ClassManager = () => {
             </div>
             <input
               type="text"
-              className="input-premium py-2 px-3 text-sm col-span-2"
+              className="input-premium py-2 px-3 text-[10px] font-bold uppercase tracking-widest col-span-2 rounded-sm"
               value={formData.notes || ''}
               onChange={e => setFormData({ ...formData, notes: e.target.value })}
               placeholder={t('admin.descPlaceholder')}
             />
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-gray-400 pl-1">{t('admin.capacityPlaceholder')}</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1">{t('admin.capacityPlaceholder')}</label>
               <input
                 type="number"
-                className="input-premium py-2 px-3 text-sm"
+                className="input-premium py-2 px-3 text-[10px] font-bold uppercase tracking-widest rounded-sm"
                 value={formData.capacity || ''}
                 onChange={e => setFormData({ ...formData, capacity: parseInt(e.target.value) || 0 })}
                 placeholder={t('admin.capacityPlaceholder')}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">{t('admin.levelPlaceholder')}</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">{t('admin.levelPlaceholder')}</label>
               <Combobox
                 store={tierCombobox}
                 onOptionSubmit={(val) => {
@@ -503,24 +508,24 @@ export const ClassManager = () => {
                     rightSection={<Combobox.Chevron />}
                     onClick={() => tierCombobox.toggleDropdown()}
                     className="w-full"
-                    styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(59,130,246,0.3)', color: 'white' } }}
+                    styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', borderRadius: '2px' } }}
                   >
                     {tiers.find(t => t.id === formData.minMembershipTierId)?.name || t('admin.publicLevel')}
                   </InputBase>
                 </Combobox.Target>
-                <Combobox.Dropdown className="bg-slate-800 border-blue-500/30">
+                <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] rounded-sm">
                   <Combobox.Search
                     value={tierSearch}
                     onChange={(event) => setTierSearch(event.currentTarget.value)}
                     placeholder={t('admin.searchTier')}
-                    className="bg-transparent border-b border-blue-500/20 text-white p-2"
+                    className="bg-transparent border-b border-[#3f1010] text-white p-2 font-bold uppercase tracking-widest text-[10px]"
                   />
                   <Combobox.Options className="max-h-60 overflow-y-auto">
-                    <Combobox.Option value="none" className="hover:bg-slate-700 text-gray-400 italic">{t('admin.publicLevel')}</Combobox.Option>
+                    <Combobox.Option value="none" className="hover:bg-white/5 text-gray-400 font-bold uppercase tracking-widest text-[10px]">{t('admin.publicLevel')}</Combobox.Option>
                     {tiers
                       .filter(t => t.name.toLowerCase().includes(tierSearch.toLowerCase()))
                       .map(t => (
-                        <Combobox.Option key={t.id} value={t.id} className="hover:bg-slate-700 text-white">
+                        <Combobox.Option key={t.id} value={t.id} className="hover:bg-white/5 data-[selected]:bg-[#d21919] text-white font-bold uppercase tracking-widest text-[10px]">
                           {t.name}
                         </Combobox.Option>
                       ))}
@@ -529,20 +534,60 @@ export const ClassManager = () => {
               </Combobox>
             </div>
             
-            <div className="col-span-2 flex flex-col gap-2 mt-2 pt-2 border-t border-blue-500/20">
-              <label className="text-xs text-blue-400 pl-1">{t('admin.recurrenceLabel')}</label>
-              <div className="flex flex-wrap gap-2 mb-1">
-                {['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].map(d => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => toggleDay(d)}
-                    className={`text-xs px-3 py-1 rounded-full transition-all duration-300 ${formData.recurrence?.daysOfWeek?.includes(d) ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] border-blue-500' : 'bg-black/40 text-gray-400 hover:bg-black/60 border border-blue-500/20'}`}
-                  >
-                    {d}
-                  </button>
-                ))}
+            {/* ── Todas las semanas Toggle ────────────────── */}
+            <div className="col-span-2 flex flex-col gap-2 mt-2 pt-2 border-t border-[#3f1010]">
+              <div className="flex items-center gap-4">
+                <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1">
+                  Todas las semanas
+                </label>
+                <div className="flex gap-2">
+                  {[{ label: 'Sí', value: true }, { label: 'No', value: false }].map(opt => (
+                    <button
+                      key={String(opt.value)}
+                      type="button"
+                      onClick={() => {
+                        setIsWeekly(opt.value);
+                        setFormData(prev => ({
+                          ...prev,
+                          recurrence: {
+                            frequency: opt.value ? 'WEEKLY' : 'ONCE',
+                            daysOfWeek: opt.value ? (prev.recurrence?.daysOfWeek ?? []) : [],
+                            startTime: prev.recurrence?.startTime ?? '18:00',
+                            duration: prev.recurrence?.duration ?? '60',
+                            startDate: prev.recurrence?.startDate ?? new Date().toISOString().split('T')[0]
+                          }
+                        }));
+                      }}
+                      className={`text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-sm transition-all duration-300 ${
+                        isWeekly === opt.value
+                          ? 'bg-[#d21919] text-white'
+                          : 'bg-[#121212] text-gray-400 hover:bg-[#1a1a1a] border border-[#3f1010]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              {/* Días de la semana — solo si es recurrente */}
+              {isWeekly && (
+                <>
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 pl-1">{t('admin.recurrenceLabel')}</label>
+                  <div className="flex flex-wrap gap-2 mb-1">
+                    {['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].map(d => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => toggleDay(d)}
+                        className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm transition-all duration-300 ${formData.recurrence?.daysOfWeek?.includes(d) ? 'bg-[#d21919] text-white border-[#d21919]' : 'bg-[#121212] text-gray-400 hover:bg-[#1a1a1a] border border-[#3f1010]'}`}
+                      >
+                        {d}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
               <div className="flex gap-2 items-center">
                 <Combobox
                   store={hourCombobox}
@@ -558,19 +603,19 @@ export const ClassManager = () => {
                       pointer
                       onClick={() => hourCombobox.toggleDropdown()}
                       className="w-20"
-                      styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(59,130,246,0.3)', color: 'white', textAlign: 'center' } }}
+                      styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', textAlign: 'center', borderRadius: '2px' } }}
                     >
                       {formData.recurrence?.startTime?.split(':')[0] || '18'}
                     </InputBase>
                   </Combobox.Target>
-                  <Combobox.Dropdown className="bg-slate-800 border-blue-500/30 max-h-40 overflow-y-auto">
+                  <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] max-h-40 overflow-y-auto rounded-sm">
                     <Combobox.Options>
-                      {hours.map(h => <Combobox.Option key={h} value={h} className="hover:bg-slate-700 text-white">{h}</Combobox.Option>)}
+                      {hours.map(h => <Combobox.Option key={h} value={h} className="hover:bg-white/5 data-[selected]:bg-[#d21919] text-white font-bold uppercase tracking-widest text-[10px]">{h}</Combobox.Option>)}
                     </Combobox.Options>
                   </Combobox.Dropdown>
                 </Combobox>
                 
-                <span className="text-blue-400 font-bold">:</span>
+                <span className="text-[#d21919] font-black">:</span>
                 
                 <Combobox
                   store={minuteCombobox}
@@ -586,25 +631,25 @@ export const ClassManager = () => {
                       pointer
                       onClick={() => minuteCombobox.toggleDropdown()}
                       className="w-20"
-                      styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(59,130,246,0.3)', color: 'white', textAlign: 'center' } }}
+                      styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', textAlign: 'center', borderRadius: '2px' } }}
                     >
                       {formData.recurrence?.startTime?.split(':')[1] || '00'}
                     </InputBase>
                   </Combobox.Target>
-                  <Combobox.Dropdown className="bg-slate-800 border-blue-500/30">
+                  <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] rounded-sm">
                     <Combobox.Options>
-                      {minutes.map(m => <Combobox.Option key={m} value={m} className="hover:bg-slate-700 text-white">{m}</Combobox.Option>)}
+                      {minutes.map(m => <Combobox.Option key={m} value={m} className="hover:bg-white/5 data-[selected]:bg-[#d21919] text-white font-bold uppercase tracking-widest text-[10px]">{m}</Combobox.Option>)}
                     </Combobox.Options>
                   </Combobox.Dropdown>
                 </Combobox>
                 
-                <span className="text-blue-500/50 mx-2">|</span>
-                <span className="text-xs text-blue-400/80">{t('admin.durationLabel')}:</span>
+                <span className="text-[#3f1010] mx-2">|</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#d21919]">{t('admin.durationLabel')}:</span>
                 
                 <Combobox
                   store={durationCombobox}
                   onOptionSubmit={(val) => {
-                    updateDuration(parseInt(val));
+                    updateDuration(val);
                     durationCombobox.closeDropdown();
                   }}
                 >
@@ -615,33 +660,36 @@ export const ClassManager = () => {
                       pointer
                       onClick={() => durationCombobox.toggleDropdown()}
                       className="w-28"
-                      styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(59,130,246,0.3)', color: 'white' } }}
+                      styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', borderRadius: '2px' } }}
                     >
-                      {formData.recurrence?.durationMinutes || 60} {t('admin.min')}
+                      <span className="text-[10px] font-bold uppercase tracking-widest">{formData.recurrence?.duration || '60'} {t('admin.min')}</span>
                     </InputBase>
                   </Combobox.Target>
-                  <Combobox.Dropdown className="bg-slate-800 border-blue-500/30">
+                  <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] rounded-sm">
                     <Combobox.Options>
-                      {durations.map(d => <Combobox.Option key={d} value={d.toString()} className="hover:bg-slate-700 text-white">{d} {t('admin.min')}</Combobox.Option>)}
+                      {durations.map(d => <Combobox.Option key={d} value={d.toString()} className="hover:bg-white/5 data-[selected]:bg-[#d21919] text-white font-bold uppercase tracking-widest text-[10px]">{d} {t('admin.min')}</Combobox.Option>)}
                     </Combobox.Options>
                   </Combobox.Dropdown>
                 </Combobox>
               </div>
             </div>
 
+            {/* Fecha: "inicio de la serie" si es semanal, "fecha exacta" si es única */}
             <div className="col-span-2 flex flex-col gap-1 mt-2">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">Fecha de inicio de la serie</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">
+                {isWeekly ? 'Fecha de inicio de la serie' : 'Fecha de la clase'}
+              </label>
               <input
                 type="date"
-                className="input-premium py-2 px-3 text-sm w-full"
+                className="input-premium py-2 px-3 text-[10px] font-bold uppercase tracking-widest w-full rounded-sm"
                 value={formData.recurrence?.startDate || ''}
                 onChange={e => setFormData({
                   ...formData,
                   recurrence: {
-                    frequency: 'WEEKLY',
-                    daysOfWeek: [],
-                    startTime: '18:00',
-                    durationMinutes: 60,
+                    frequency: isWeekly ? 'WEEKLY' : 'ONCE',
+                    daysOfWeek: formData.recurrence?.daysOfWeek ?? [],
+                    startTime: formData.recurrence?.startTime ?? '18:00',
+                    duration: formData.recurrence?.duration ?? '60',
                     ...formData.recurrence,
                     startDate: e.target.value
                   }
@@ -650,16 +698,16 @@ export const ClassManager = () => {
             </div>
           </div>
           
-          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-700/50">
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-[#3f1010]">
             <button 
               onClick={handleCancel}
-              className="px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+              className="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors"
             >
               {t('admin.cancel')}
             </button>
             <button 
               onClick={() => handleSave(editingId || 'new')}
-              className="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-medium shadow-[0_0_20px_rgba(37,99,235,0.3)] transition-all"
+              className="px-6 py-2 bg-[#d21919] hover:bg-[#a41a1a] text-white rounded-sm text-[10px] font-black uppercase tracking-widest transition-all"
             >
               {editingId === 'new' ? t('admin.saveClass') : t('admin.saveChanges')}
             </button>

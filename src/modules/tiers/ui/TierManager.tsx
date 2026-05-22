@@ -177,7 +177,7 @@ export const TierManager = () => {
       <Modal 
         opened={opened} 
         onClose={close}
-        title={<span className="text-white font-medium text-lg">{editingId === 'new' ? t('admin.newTierTitle') : t('admin.editTierTitle')}</span>}
+        title={<span className="text-white font-black uppercase tracking-tight text-lg">{editingId === 'new' ? t('admin.newTierTitle') : t('admin.editTierTitle')}</span>}
         size="lg"
         centered
         overlayProps={{
@@ -186,7 +186,7 @@ export const TierManager = () => {
           color: '#000'
         }}
         styles={{
-          content: { backgroundColor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '28px', padding: '10px' },
+          content: { backgroundColor: '#0a0a0a', border: '1px solid #3f1010', borderRadius: '2px', padding: '10px' },
           header: { backgroundColor: 'transparent', padding: '20px 20px 10px 20px' },
           body: { padding: '20px' }
         }}
@@ -194,10 +194,10 @@ export const TierManager = () => {
         <div className="flex flex-col gap-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1 col-span-1">
-              <label className="text-xs text-amber-400 pl-1 mb-1 block uppercase tracking-wider font-bold">{t('admin.tierNameLabel')}</label>
+              <label className="text-[10px] text-[#d21919] pl-1 mb-1 block uppercase tracking-wider font-bold">{t('admin.tierNameLabel')}</label>
               <input
                 type="text"
-                className="input-premium py-3 px-4 text-sm"
+                className="input-premium py-3 px-4 text-sm rounded-sm"
                 value={formData.name}
                 onChange={e => setFormData({ ...formData, name: e.target.value })}
                 placeholder={t('admin.tierNamePlaceholder')}
@@ -206,7 +206,7 @@ export const TierManager = () => {
             </div>
 
             <div className="flex flex-col gap-1 col-span-1">
-              <label className="text-xs text-amber-400 pl-1 mb-1 block uppercase tracking-wider font-bold">{t('admin.tierLevelLabel')}</label>
+              <label className="text-[10px] text-[#d21919] pl-1 mb-1 block uppercase tracking-wider font-bold">{t('admin.tierLevelLabel')}</label>
               <Combobox
                 store={levelCombobox}
                 onOptionSubmit={(val) => {
@@ -222,15 +222,15 @@ export const TierManager = () => {
                     rightSection={<Combobox.Chevron />}
                     onClick={() => levelCombobox.toggleDropdown()}
                     className="w-full"
-                    styles={{ input: { backgroundColor: 'transparent', borderColor: 'rgba(245,158,11,0.3)', color: 'white', height: '46px', borderRadius: '14px' } }}
+                    styles={{ input: { backgroundColor: 'transparent', borderColor: '#3f1010', color: 'white', height: '46px', borderRadius: '2px' } }}
                   >
                     {formData.level ? `${t('admin.levelPlaceholder')} ${formData.level}` : <span className="text-gray-500">{t('admin.selectLevel')}</span>}
                   </InputBase>
                 </Combobox.Target>
-                <Combobox.Dropdown className="bg-slate-900 border-amber-500/30 shadow-2xl rounded-xl">
+                <Combobox.Dropdown className="bg-[#121212] border-[#3f1010] shadow-2xl rounded-sm">
                   <Combobox.Options className="max-h-60 overflow-y-auto">
                     {levels.map((lvl) => (
-                      <Combobox.Option key={lvl} value={lvl} className="hover:bg-amber-500/10 text-white py-2 px-4 transition-colors">
+                      <Combobox.Option key={lvl} value={lvl} className="hover:bg-white/5 text-white py-2 px-4 transition-colors font-bold uppercase tracking-widest text-[10px] data-[selected]:bg-[#d21919]">
                         {t('admin.levelPlaceholder')} {lvl}
                       </Combobox.Option>
                     ))}
@@ -240,9 +240,9 @@ export const TierManager = () => {
             </div>
 
             <div className="flex flex-col gap-1 col-span-1 md:col-span-2">
-              <label className="text-xs text-amber-400 pl-1 mb-1 block uppercase tracking-wider font-bold">{t('admin.tierDescLabel')}</label>
+              <label className="text-[10px] text-[#d21919] pl-1 mb-1 block uppercase tracking-wider font-bold">{t('admin.tierDescLabel')}</label>
               <textarea
-                className="input-premium py-3 px-4 text-sm min-h-[120px] resize-none"
+                className="input-premium py-3 px-4 text-[10px] font-bold uppercase tracking-widest min-h-[120px] resize-none rounded-sm"
                 value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
                 placeholder={t('admin.tierDescPlaceholder')}
@@ -250,16 +250,16 @@ export const TierManager = () => {
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-4 pt-6 border-t border-gray-800">
+          <div className="flex justify-end gap-4 mt-4 pt-6 border-t border-[#3f1010]">
             <button 
               onClick={handleCancel}
-              className="px-6 py-2.5 text-sm text-gray-400 hover:text-white transition-colors font-medium"
+              className="px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors"
             >
               {t('admin.cancel')}
             </button>
             <button 
               onClick={() => handleSave(editingId || 'new')}
-              className="px-8 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-sm font-bold shadow-[0_0_25px_rgba(245,158,11,0.2)] transition-all hover:scale-105 active:scale-95"
+              className="px-8 py-2.5 bg-[#d21919] hover:bg-[#a41a1a] text-white rounded-sm text-[10px] font-black uppercase tracking-widest transition-all"
             >
               {editingId === 'new' ? t('admin.saveTier') : t('admin.saveChanges')}
             </button>

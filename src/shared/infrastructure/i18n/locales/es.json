@@ -27,20 +27,62 @@
     "title": "Pergamino de Técnicas",
     "subtitle": "Explorá las artes marciales, las plantillas y los niveles de membresía.",
     "tabDisciplines": "Disciplinas",
-    "tabClasses": "Plantillas de Clases",
+    "tabClasses": "Clases próximas",
     "tabTiers": "Niveles de Membresía"
   },
   "disciplines": {
     "title": "Disciplinas",
     "loading": "Cargando disciplinas...",
-    "empty": "No se encontraron disciplinas. El Dojo está en silencio."
+    "empty": "No se encontraron disciplinas. El Dojo está en silencio.",
+    "viewClasses": "Ver clases de esta disciplina"
   },
   "classes": {
     "title": "Clases",
     "loading": "Cargando plantillas...",
     "empty": "Aún no se han definido clases.",
     "noSchedule": "Sin horario definido",
-    "capacity": "Capacidad Máx."
+    "capacity": "Capacidad Máx.",
+    "clickToDetail": "Clic para ver detalle",
+    "filter": {
+      "allDisciplines": "Todas las disciplinas",
+      "anyDay": "Cualquier día",
+      "anyDuration": "Cualquier duración",
+      "anyTier": "Cualquier nivel",
+      "clear": "Limpiar",
+      "count": "{{filtered}} de {{total}} clases",
+      "noResults": "Sin clases para los filtros seleccionados.",
+      "clearFilters": "Limpiar filtros"
+    },
+    "duration": {
+      "lt45": "< 45 min",
+      "45to60": "45 – 60 min",
+      "60to90": "60 – 90 min",
+      "gt90": "> 90 min"
+    },
+    "days": {
+      "MON": "Lun",
+      "TUE": "Mar",
+      "WED": "Mié",
+      "THU": "Jue",
+      "FRI": "Vie",
+      "SAT": "Sáb",
+      "SUN": "Dom"
+    },
+    "detail": {
+      "instructor": "Instructor",
+      "discipline": "Disciplina",
+      "capacity": "Capacidad",
+      "capacityValue": "{{count}} personas",
+      "minTier": "Nivel mínimo",
+      "location": "Ubicación",
+      "recurrence": "Recurrencia semanal",
+      "since": "desde",
+      "inactive": "Inactiva",
+      "unassigned": "Sin asignar",
+      "public": "Público",
+      "close": "Cerrar",
+      "edit": "Editar clase"
+    }
   },
   "tiers": {
     "loading": "Cargando caminos de membresía...",

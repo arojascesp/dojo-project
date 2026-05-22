@@ -125,23 +125,23 @@ export const DisciplineManager = () => {
               <>
                 <button
                   onClick={handleCreateNew}
-                  className="bg-blue-500/5 hover:bg-blue-500/10 border border-dashed border-blue-500/30 p-8 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all group min-h-[160px]"
+                  className="bg-[#d21919]/5 hover:bg-[#d21919]/10 border border-dashed border-[#d21919]/30 p-8 rounded-sm flex flex-col items-center justify-center gap-4 transition-all group min-h-[160px]"
                 >
-                  <div className="w-14 h-14 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all shadow-[0_0_20px_rgba(59,130,246,0.1)]">
+                  <div className="w-14 h-14 rounded-sm bg-[#d21919]/10 flex items-center justify-center text-[#d21919] group-hover:scale-110 group-hover:bg-[#d21919]/20 transition-all shadow-[0_0_20px_rgba(210,25,25,0.1)]">
                     <Plus size={28} />
                   </div>
-                  <span className="text-blue-400 font-medium">{t('admin.add') || 'Agregar Nueva Disciplina'}</span>
+                  <span className="text-[#d21919] font-black uppercase tracking-widest text-sm">{t('admin.add') || 'Agregar Nueva Disciplina'}</span>
                 </button>
 
                 {disciplines.map(d => (
-                  <div key={d.id} className="bg-black/40 p-6 rounded-2xl flex flex-col justify-between gap-4 border border-white/[0.05] hover:border-blue-500/30 transition-all hover:bg-blue-500/[0.03] hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] group">
+                  <div key={d.id} className="glass-card p-6 flex flex-col justify-between gap-4 hover:shadow-[0_0_30px_rgba(210,25,25,0.1)] group relative overflow-hidden">
                     <div>
-                      <h3 className="text-white text-xl m-0 flex items-center gap-2 font-semibold">
+                      <h3 className="text-white text-xl m-0 flex items-center gap-2 font-black uppercase tracking-tight">
                         {d.name}
                       </h3>
                       <div className="flex gap-2 mt-1">
                         {d.tierId && (
-                          <span className="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/20 uppercase tracking-wider font-bold">
+                          <span className="tag-badge">
                             {tiers.find(t => t.id === d.tierId)?.name || 'Nivel'}
                           </span>
                         )}
@@ -149,11 +149,11 @@ export const DisciplineManager = () => {
                       <p className="text-gray-500 text-sm mt-2 line-clamp-3 leading-relaxed">{d.description || 'Sin descripción'}</p>
                     </div>
 
-                    <div className="flex items-center justify-end gap-2 pt-4 border-t border-white/[0.03]">
-                      <button onClick={() => handleEdit(d)} className="p-2.5 text-blue-400 hover:bg-blue-400/15 rounded-xl transition-all hover:scale-110">
+                    <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#3f1010]">
+                      <button onClick={() => handleEdit(d)} className="p-2.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-sm transition-all hover:scale-110">
                         <Edit size={18} />
                       </button>
-                      <button onClick={() => handleDelete(d.id)} className="p-2.5 text-red-400 hover:bg-red-400/15 rounded-xl transition-all hover:scale-110">
+                      <button onClick={() => handleDelete(d.id)} className="p-2.5 text-gray-400 hover:text-[#d21919] hover:bg-[#d21919]/10 rounded-sm transition-all hover:scale-110">
                         <Trash2 size={18} />
                       </button>
                     </div>
@@ -168,7 +168,7 @@ export const DisciplineManager = () => {
       <Modal
         opened={opened}
         onClose={close}
-        title={<span className="text-white font-medium text-lg">{editingId === 'new' ? 'Nueva Disciplina 🥋' : 'Editar Disciplina ✏️'}</span>}
+        title={<span className="text-white font-black uppercase tracking-tight text-lg">{editingId === 'new' ? 'Nueva Disciplina 🥋' : 'Editar Disciplina ✏️'}</span>}
         size="lg"
         centered
         overlayProps={{
@@ -177,17 +177,17 @@ export const DisciplineManager = () => {
           color: '#000'
         }}
         styles={{
-          content: { backgroundColor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '24px' },
+          content: { backgroundColor: '#0a0a0a', border: '1px solid #3f1010', borderRadius: '2px' },
           header: { backgroundColor: 'transparent' }
         }}
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">Nombre de la disciplina</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">Nombre de la disciplina</label>
               <input
                 type="text"
-                className="input-premium py-2 px-3 text-sm"
+                className="input-premium py-2 px-3 text-sm rounded-sm"
                 value={formData.name}
                 onChange={e => setFormData({ ...formData, name: e.target.value })}
                 placeholder={t('admin.namePlaceholder')}
@@ -195,16 +195,16 @@ export const DisciplineManager = () => {
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">Descripción / Notas</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">Descripción / Notas</label>
               <textarea
-                className="input-premium py-2 px-3 text-sm min-h-[100px] resize-none"
+                className="input-premium py-2 px-3 text-[10px] font-bold uppercase tracking-widest min-h-[100px] resize-none rounded-sm"
                 value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
                 placeholder={t('admin.descPlaceholder')}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-xs text-blue-400 pl-1 mb-1 block">Nivel / Rango</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-[#d21919] pl-1 mb-1 block">Nivel / Rango</label>
               <Select
                 placeholder="Seleccionar nivel"
                 data={tiers.map(t => ({ value: t.id, label: t.name }))}
@@ -214,24 +214,24 @@ export const DisciplineManager = () => {
                 clearable
                 searchable
                 classNames={{
-                  input: 'input-premium py-2 px-3 text-sm h-auto min-h-[42px]',
-                  dropdown: 'bg-[#0f172a] border-white/10 rounded-xl',
-                  option: 'text-gray-300 hover:bg-white/5 data-[selected]:bg-blue-600 data-[selected]:text-white'
+                  input: 'input-premium py-2 px-3 text-sm h-auto min-h-[42px] rounded-sm',
+                  dropdown: 'bg-[#121212] border-[#3f1010] rounded-sm',
+                  option: 'text-gray-300 hover:bg-white/5 data-[selected]:bg-[#d21919] data-[selected]:text-white font-bold uppercase tracking-widest text-[10px]'
                 }}
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-700/50">
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-[#3f1010]">
             <button
               onClick={handleCancel}
-              className="px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+              className="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors"
             >
               Cancelar
             </button>
             <button
               onClick={() => handleSave(editingId || 'new')}
-              className="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-medium shadow-[0_0_20px_rgba(37,99,235,0.3)] transition-all"
+              className="px-6 py-2 bg-[#d21919] hover:bg-[#a41a1a] text-white rounded-sm text-[10px] font-black uppercase tracking-widest transition-all"
             >
               {editingId === 'new' ? 'Guardar Disciplina' : 'Guardar Cambios'}
             </button>

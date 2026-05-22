@@ -33,14 +33,56 @@
   "disciplines": {
     "title": "Disciplines",
     "loading": "Loading disciplines...",
-    "empty": "No disciplines found. The Dojo is currently quiet."
+    "empty": "No disciplines found. The Dojo is currently quiet.",
+    "viewClasses": "View classes for this discipline"
   },
   "classes": {
     "title": "Classes",
     "loading": "Loading blueprints...",
     "empty": "No classes defined yet.",
     "noSchedule": "No schedule defined",
-    "capacity": "Max Capacity"
+    "capacity": "Max Capacity",
+    "clickToDetail": "Click to view details",
+    "filter": {
+      "allDisciplines": "All disciplines",
+      "anyDay": "Any day",
+      "anyDuration": "Any duration",
+      "anyTier": "Any level",
+      "clear": "Clear",
+      "count": "{{filtered}} of {{total}} classes",
+      "noResults": "No classes match the selected filters.",
+      "clearFilters": "Clear filters"
+    },
+    "duration": {
+      "lt45": "< 45 min",
+      "45to60": "45 \u2013 60 min",
+      "60to90": "60 \u2013 90 min",
+      "gt90": "> 90 min"
+    },
+    "days": {
+      "MON": "Mon",
+      "TUE": "Tue",
+      "WED": "Wed",
+      "THU": "Thu",
+      "FRI": "Fri",
+      "SAT": "Sat",
+      "SUN": "Sun"
+    },
+    "detail": {
+      "instructor": "Instructor",
+      "discipline": "Discipline",
+      "capacity": "Capacity",
+      "capacityValue": "{{count}} people",
+      "minTier": "Min level",
+      "location": "Location",
+      "recurrence": "Weekly recurrence",
+      "since": "since",
+      "inactive": "Inactive",
+      "unassigned": "Unassigned",
+      "public": "Public",
+      "close": "Close",
+      "edit": "Edit class"
+    }
   },
   "tiers": {
     "loading": "Loading membership paths...",

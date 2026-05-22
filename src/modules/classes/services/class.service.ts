@@ -2,11 +2,18 @@ import { api } from '../../../shared/infrastructure/api/api';
 
 export type ClassType = 'GROUP' | 'PRIVATE' | 'SEMINAR';
 
+export type Frequency = 'WEEKLY' | 'ONCE';
+
 export interface RecurrenceRuleDto {
-  frequency: string;
+  /** WEEKLY = clase recurrente por día de semana; ONCE = clase de una sola vez en una fecha exacta */
+  frequency: Frequency;
   daysOfWeek: string[];
   startDate: string;
   endDate?: string;
+  /** HH:mm — hora de inicio de la clase */
+  startTime: string;
+  /** Duración como string (ej. "60"). Parsear con parseInt() donde se necesite mostrar como número. */
+  duration: string;
 }
 
 export interface ClassBlueprint {
